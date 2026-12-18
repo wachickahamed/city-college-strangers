@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="description" content="Govt City College, Chattogram: chat with one random stranger. Text only, no signup.">
+  <meta name="theme-color" content="#eef5f1">
+  <title>City College Strangers</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- HOME -->
+    <section id="home" class="view home">
+      <div class="card">
+        <p class="eyebrow">Govt City College, Chattogram</p>
+        <h1>City College Strangers</h1>
+        <p class="lead">একজন অচেনা মানুষের সাথে চ্যাট করো।<br><span class="en">Talk to one random stranger.</span></p>
+        <p class="sub">শুধু টেক্সট · সাইন-আপ নেই · বাংলা বা English-এ লেখো</p>
+
+        <ul class="points">
+          <li>চ্যাট সার্ভারে সেভ হয় না। দুজনে বের হলেই মুছে যায়।<br><span class="en">Chats are not saved. They vanish when you both leave.</span></li>
+          <li>Report করলে শুধু শেষের কিছু মেসেজ অ্যাডমিন দেখে।<br><span class="en">If you report, the admin sees only the last few messages.</span></li>
+          <li>নিজের নাম, ফোন নম্বর, ঠিকানা, পাসওয়ার্ড বা টাকা-পয়সার তথ্য কাউকে দিও না।<br><span class="en">Never share your name, phone, address, passwords or money details.</span></li>
+        </ul>
+
+        <details class="rules">
+          <summary>নিয়ম / Rules</summary>
+          <ul>
+            <li>গালাগালি, হুমকি, হয়রানি, ঘৃণা ছড়ানো নয়। <span class="en">No abuse, threats, harassment or hate.</span></li>
+            <li>যৌন বা অশালীন কথা নয়। <span class="en">Nothing sexual or explicit.</span></li>
+            <li>স্প্যাম, বিজ্ঞাপন, লিংক বা কিছু বিক্রি নয়। <span class="en">No spam, ads, links or selling.</span></li>
+            <li>বট বা AI দিয়ে চ্যাট নয়। <span class="en">No bots or AI.</span></li>
+            <li>১৮ বছরের কম বয়সীরা এখানে আসতে পারবে না। <span class="en">Under 18s are not allowed.</span></li>
+            <li>মিথ্যা report বা প্রতিশোধের report করলে ban হতে পারে। <span class="en">False reports can get you banned.</span></li>
+          </ul>
+        </details>
+
+        <label class="check">
+          <input type="checkbox" id="agree">
+          <span>আমার বয়স ১৮ বা তার বেশি এবং আমি নিয়মগুলো মানব।<br><span class="en">I am 18 or older and I accept the rules.</span></span>
+        </label>
+
+        <button id="startBtn" class="btn primary big" disabled>চ্যাট শুরু করো · Start chatting</button>
+        <p id="homeNote" class="note hidden"></p>
+        <p class="online"><span id="onlineHome"></span></p>
+      </div>
+      <footer class="foot">
+        বিপদে বা মন খারাপে সাহায্য: <a href="tel:999">999</a> ·
+        Kaan Pete Roi <a href="tel:+8809612119911">+880 9612-119911</a>
+      </footer>
+    </section>
+
+    <!-- CHAT -->
+    <section id="chat" class="view chat hidden">
+      <header class="bar">
+        <div class="status">
+          <span id="dot" class="dot"></span>
+          <span id="status">...</span>
+        </div>
+        <div class="actions">
+          <button id="reportBtn" class="btn small" disabled>Report</button>
+          <button id="blockBtn" class="btn small" disabled>Block</button>
+          <button id="nextBtn" class="btn small primary">Next</button>
+        </div>
+      </header>
+
+      <div id="log" class="log" aria-live="polite"></div>
+      <div id="typing" class="typing hidden">অন্যজন লিখছে… · typing…</div>
+
+      <form id="form" class="composer" autocomplete="off">
+        <input id="input" type="text" maxlength="500" placeholder="মেসেজ লেখো · Type a message" disabled>
+        <button id="sendBtn" class="btn primary" type="submit" disabled>Send</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- REPORT DIALOG -->
+  <dialog id="reportDlg">
+    <form method="dialog" id="reportForm">
+      <h2>Report করো · Report</h2>
+      <p class="note">চ্যাট শেষ হবে এবং শেষের মেসেজগুলো অ্যাডমিনের কাছে যাবে। একজন মানুষ দেখবেন।<br><span class="en">The chat ends and the recent messages go to the admin.</span></p>
+      <label class="opt"><input type="radio" name="reason" value="spam" checked> Spam / বিজ্ঞাপন / স্ক্যাম</label>
+      <label class="opt"><input type="radio" name="reason" value="bot"> Bot বা AI</label>
+      <label class="opt"><input type="radio" name="reason" value="abuse"> গালাগালি, হয়রানি, যৌন বা ঘৃণার কথা</label>
+      <label class="opt"><input type="radio" name="reason" value="underage"> ১৮ বছরের কম মনে হচ্ছে বা কেউ বিপদে আছে</label>
+      <div class="dlg-actions">
+        <button type="button" id="reportCancel" class="btn">Cancel</button>
+        <button type="submit" id="reportSend" class="btn primary">Report পাঠাও</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
